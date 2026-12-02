@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz cybersécurité – Nana Tech Tour</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ff;--card:#fff;--ink:#241238;--mute:#6b5a80;--line:#e2d4f5;--brand:#9b2cff;--brand2:#e11fd1;--ok:#17805d;--okbg:#e3f6ee;--ko:#c4205f;--kobg:#fde8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150a24;--card:#22123a;--ink:#f3eaff;--mute:#b9a6d3;--line:#3d2760;--brand:#c27bff;--brand2:#f063e6;--ok:#4fd3a2;--okbg:#103a2c;--ko:#ff7aa8;--kobg:#431327;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150a24;--card:#22123a;--ink:#f3eaff;--mute:#b9a6d3;--line:#3d2760;--brand:#c27bff;--brand2:#f063e6;--ok:#4fd3a2;--okbg:#103a2c;--ko:#ff7aa8;--kobg:#431327;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.25;margin:0}
+.hero{background:linear-gradient(135deg,#8a14ff,#e11fd1);color:#fff;border-radius:20px;padding:28px 22px;margin-bottom:18px}
+.hero h1{font-size:1.65rem;margin-bottom:8px}
+.hero p{margin:0;opacity:.95}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-block;margin-top:16px;padding:12px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:600}
+.btn.alt{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s}
+.part{color:var(--brand);font-weight:600;font-size:.95rem;margin-bottom:6px}
+.scene{background:var(--bg);border-left:4px solid var(--brand);border-radius:8px;padding:12px 14px;margin:12px 0;font-style:italic}
+.q{font-size:1.1rem;font-weight:600;margin:10px 0 14px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.fb b.g{color:var(--ok)}.fb b.r{color:var(--ko)}
+.score{font-family:Poppins,sans-serif;font-size:3rem;font-weight:700;color:var(--brand);line-height:1}
+.lvl{display:inline-block;margin:10px 0;padding:6px 16px;border-radius:99px;font-weight:600;background:var(--okbg);color:var(--ok)}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev p{margin:4px 0}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="app"></div>
+</main>
+<script>
+var Q=[
+{p:"Analyse de messages",pt:2,s:"SMS reçu : « Votre compte Mobile Money sera bloqué dans 1 h. Cliquez sur ce lien pour le réactiver. »",q:"Que fais-tu ?",o:["Je ne clique pas et je vérifie dans l’application officielle ou auprès du service client","Je clique vite pour éviter le blocage","Je réponds au SMS avec mon code secret","Je transfère le message à mes amies pour les prévenir"],e:"Urgence + lien inconnu : deux signaux d’alerte classiques. On ne clique pas, on vérifie par un canal officiel."},
+{p:"Analyse de messages",pt:2,s:"E-mail d’une « banque » : « Confirmez votre compte ici : togo-banque-secure.com ». Le vrai site de la banque est togobanque.tg (exemple fictif).",q:"Qu’est-ce qui est suspect ?",o:["Le domaine imite le site officiel mais n’est pas le même","Rien : le mot « secure » prouve que c’est sûr","Le fait que l’e-mail soit en français","Le fait qu’une banque envoie des e-mails"],e:"Les escrocs achètent des domaines qui ressemblent à l’original. Le mot « secure » ne garantit rien."},
+{p:"Analyse de messages",pt:2,s:"Sur WhatsApp, un nouveau numéro avec la photo de ton amie Ama écrit : « Je suis bloquée en déplacement, envoie-moi 20 000 FCFA, je te rembourse ce soir. »",q:"Quel est le meilleur réflexe ?",o:["L’appeler sur son ancien numéro ou lui poser une question que seule elle connaît, avant tout paiement","Envoyer l’argent : c’est une amie","Envoyer la moitié pour limiter le risque","Lui demander de t’envoyer le code reçu par SMS"],e:"Faux proche : le compte copie une photo et crée l’urgence. On vérifie par un autre canal avant de payer."},
+{p:"Analyse de messages",pt:2,s:"Cas légitime : tu viens de demander toi-même la réinitialisation de ton mot de passe. Tu reçois un e-mail du service, dont l’expéditeur et le domaine du lien correspondent au site officiel.",q:"Que fais-tu ?",o:["C’est probablement légitime : c’est moi qui l’ai demandé et tout correspond. Je continue, en vérifiant le domaine","C’est une arnaque, je supprime tout","Je transfère le lien à une amie","Je réponds avec mon ancien mot de passe"],e:"Tout n’est pas une arnaque. Une demande que tu as initiée, un expéditeur et un lien cohérents : tu peux continuer, en gardant le réflexe de vérifier."},
+{p:"Analyse de messages",pt:2,s:"Une offre d’emploi te sélectionne pour un entretien, mais demande 15 000 FCFA de « frais de dossier » avant.",q:"Que fais-tu ?",o:["Je refuse de payer et je vérifie l’entreprise par ses canaux officiels","Je paie pour sécuriser ma place","Je paie la moitié et le reste après l’entretien","J’envoie d’abord ma pièce d’identité"],e:"Un recruteur sérieux ne demande pas d’argent avant l’embauche. C’est un classique de l’arnaque à l’emploi."},
+{p:"Connaissances",pt:1,q:"Un « conseiller » t’appelle et te demande le code reçu par SMS « pour sécuriser ton compte ». Que fais-tu ?",o:["Je ne le donne jamais et je contacte le service officiel moi-même","Je le donne : c’est pour ma sécurité","Je le donne s’il connaît mon nom","Je le donne en changeant un chiffre"],e:"Ce code ouvre ton compte. Aucun conseiller légitime ne le demande, jamais."},
+{p:"Connaissances",pt:1,q:"Lequel de ces mots de passe est le plus solide ?",o:["Le-soleil-de-Lomé-brille-à-6h!","azerty123","15032000","motdepasse"],e:"Une phrase longue et unique est plus difficile à deviner qu’un mot court, une date ou une suite classique."},
+{p:"Connaissances",pt:1,q:"À quoi sert la double vérification (2FA) ?",o:["Elle ajoute une 2e étape pour confirmer que c’est bien toi","Elle remplace le mot de passe","Elle accélère la connexion","Elle chiffre le téléphone"],e:"Même si ton mot de passe fuit, l’attaquant doit passer la deuxième étape."},
+{p:"Connaissances",pt:1,q:"Le site officiel de la banque fictive est exemple-banque.tg. Quelle adresse mène vraiment à ce site ?",o:["exemple-banque.tg","exemple-banque.tg.verification-compte.com","exemple-bamque.tg","exemple-banque-tg.com"],e:"Le vrai domaine se lit en partant de la droite, avant le premier « / ». Dans la 2e adresse, le vrai domaine est verification-compte.com."},
+{p:"Connaissances",pt:1,q:"Pourquoi réutiliser le même mot de passe sur plusieurs comptes est-il dangereux ?",o:["Si un site est piraté, les attaquants testent ce mot de passe sur tes autres comptes","Cela ralentit le téléphone","Il n’y a aucun risque","Les mots de passe expirent plus vite"],e:"C’est le « credential stuffing » : des listes de mots de passe volés sont testées automatiquement partout."},
+{p:"Connaissances",pt:1,q:"Pourquoi une application d’authentification est-elle généralement plus sûre qu’un code par SMS ?",o:["Le code est généré sur l’appareil et ne passe pas par le réseau mobile (pas d’interception, ni de SIM swap)","Parce qu’elle est plus jolie","Parce qu’elle ne nécessite aucun téléphone","Parce qu’elle n’utilise aucun code"],e:"Un SMS peut être intercepté ou détourné par échange de carte SIM. Le code d’une application reste sur ton appareil."},
+{p:"Mise en situation",pt:2,q:"Ton téléphone vient d’être volé alors qu’il était déverrouillé. Quelle est la meilleure première réponse ?",o:["Depuis un autre appareil : changer les mots de passe clés (e-mail, Mobile Money), verrouiller ou effacer à distance, contacter l’opérateur pour bloquer la SIM","Attendre demain pour voir si on le retrouve","Publier un message sur Facebook","Racheter un téléphone avant toute autre chose"],e:"Priorité : couper l’accès aux comptes sensibles et à l’argent, puis verrouiller l’appareil et la SIM."},
+{p:"Mise en situation",pt:2,q:"Une collègue te transfère un e-mail suspect et te demande ton avis. Quel conseil lui donnes-tu ?",o:["Ne pas cliquer ; vérifier l’expéditeur, le lien, le contenu et la demande ; puis contacter l’organisme par un canal officiel","Cliquer pour voir de quoi il s’agit","Répondre à l’e-mail pour demander s’il est vrai","Le transférer à toute l’équipe"],e:"C’est la méthode en 5 étapes vue en séance : expéditeur, lien, contenu, demande, vérification."}
+];
+var app=document.getElementById("app"),st={name:"",i:0,score:0,miss:[],ans:false};
+var TOT=Q.reduce(function(a,q){return a+q.pt},0);
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(){
+ app.innerHTML='<div class="hero"><h1>Quiz cybersécurité</h1><p>Nana Tech Tour · La Cyberteam. 13 questions, environ 15 minutes, pour situer ton niveau. Il n’y a ni honte ni jugement : l’objectif est d’adapter les ateliers.</p></div>'+
+ '<div class="card"><label for="nm">Ton prénom</label><input id="nm" type="text" autocomplete="given-name" maxlength="40"><button class="btn" id="go">Commencer le quiz</button></div>';
+ document.getElementById("go").onclick=function(){st={name:document.getElementById("nm").value.trim(),i:0,score:0,miss:[],ans:false};show()};
+}
+function show(){
+ var q=Q[st.i],opts=shuffle(q.o.map(function(t,k){return{t:t,c:k===0}}));
+ st.opts=opts;st.ans=false;
+ var h='<div class="meta"><span>Question '+(st.i+1)+' sur '+Q.length+'</span><span>'+q.pt+' point'+(q.pt>1?'s':'')+'</span></div><div class="bar"><i style="width:'+(st.i/Q.length*100)+'%"></i></div><div class="card"><div class="part">'+q.p+'</div>';
+ if(q.s)h+='<div class="scene">'+esc(q.s)+'</div>';
+ h+='<div class="q">'+esc(q.q)+'</div>';
+ opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o.t)+'</button>'});
+ h+='<div id="fb"></div></div>';
+ app.innerHTML=h;
+ Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){pick(+b.dataset.k)}});
+ window.scrollTo(0,0);
+}
+function pick(k){
+ if(st.ans)return;st.ans=true;
+ var q=Q[st.i],good=st.opts[k].c,bs=app.querySelectorAll(".opt");
+ Array.prototype.forEach.call(bs,function(b,j){b.disabled=true;if(st.opts[j].c)b.classList.add("ok");else if(j===k)b.classList.add("ko")});
+ if(good)st.score+=q.pt;else st.miss.push(st.i);
+ var last=st.i===Q.length-1;
+ document.getElementById("fb").innerHTML='<div class="fb"><b class="'+(good?'g':'r')+'">'+(good?'Bonne réponse.':'Pas tout à fait.')+'</b> '+esc(q.e)+'</div><button class="btn" id="nx">'+(last?'Voir mon résultat':'Question suivante')+'</button>';
+ var nx=document.getElementById("nx");nx.focus();
+ nx.onclick=function(){if(last)end();else{st.i++;show()}};
+}
+function level(s){return s<8?["Débutante","Tu as les bases à construire : les ateliers vont t’aider à acquérir les bons réflexes."]:s<15?["Intermédiaire","Tu connais les principaux pièges. Tu peux encore gagner en précision sur la vérification technique."]:["Avancée","Excellent niveau ! Tu pourras aider les autres participantes pendant les ateliers."]}
+function end(){
+ var L=level(st.score),h='<div class="hero"><h1>'+(st.name?esc(st.name)+', voici':'Voici')+' ton résultat</h1></div><div class="card" style="text-align:center"><div class="score">'+st.score+' / '+TOT+'</div><div class="lvl">'+L[0]+'</div><p>'+L[1]+'</p><p style="color:var(--mute);font-size:.9rem">Montre cet écran à ta formatrice pour qu’elle compose les binômes.</p></div>';
+ if(st.miss.length){h+='<h2 style="margin:22px 0 4px;font-size:1.15rem">Les points à revoir</h2><div class="card">';
+  st.miss.forEach(function(i){var q=Q[i];h+='<div class="rev"><p><b>'+esc(q.q)+'</b></p><p style="color:var(--ok)">Bonne réponse : '+esc(q.o[0])+'</p><p style="color:var(--mute)">'+esc(q.e)+'</p></div>'});h+='</div>'}
+ h+='<button class="btn alt" id="rs">Recommencer</button>';
+ app.innerHTML=h;document.getElementById("rs").onclick=start;window.scrollTo(0,0);
+}
+start();
+</script>
+</body>
+</html>
